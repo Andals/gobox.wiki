@@ -1,6 +1,6 @@
 # 简介
 
-这个包封装了操作mysql最长用到的一些方法。
+这个包封装了操作mysql最常用到的一些方法。
 
 # 用法
 
@@ -30,4 +30,12 @@ func (this *Dao) Query(query string, args ...interface{}) (*sql.Rows, error)
 func (this *Dao) QueryRow(query string, args ...interface{}) *sql.Row
 ```
 
-##### 
+### 事务操作
+
+```
+func (this *Dao) Begin() error
+func (this *Dao) Commit() error
+func (this *Dao) Rollback() error
+```
+
+事务开启后的读写，都可以直接调用本包中封装的所有读写方法，无须额外判断。
