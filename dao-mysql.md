@@ -120,3 +120,32 @@ func (this *Dao) SelectByIds(what, tableName string, ids []interface{}) (*sql.Ro
 ```
 select what from tableName where id in (ids[0], ids[1]...)
 ```
+
+## SimpleQueryBuilder
+
+这个对象用于拼装最常用到的sql语句。
+
+它的设计并没有想解决全部的sql语句拼装，我们总结了项目中最常用到的一些重点sql语句，通过它可以很方便的拼装出来。
+
+里面的方法名和sql语句中的关键字保持一致，很容易理解。
+
+示例：
+
+```
+this.Sqb.
+	Insert(tableName, colNames...).
+	Values(colsValues...)
+
+this.Sqb.
+	Delete(tableName).
+	WhereConditionAnd(NewColQueryItem("id", COND_EQUAL, id))
+
+this.Sqb.
+	Update(tableName).
+	Set(setItems...).
+	WhereConditionAnd(NewColQueryItem("id", COND_EQUAL, id))
+
+this.Sqb.
+	Select(what, tableName).
+	WhereConditionAnd(NewColQueryItem("id", COND_EQUAL, id))
+```
