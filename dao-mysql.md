@@ -39,3 +39,22 @@ func (this *Dao) Rollback() error
 ```
 
 事务开启后的读写，都可以直接调用本包中封装的所有读写方法，无须额外判断。
+
+### 常用读写方法
+
+#### 插入
+
+```
+func (this *Dao) Insert(tableName string, colNames []string, colsValues ...[]interface{}) (sql.Result, error)
+```
+
+示例：
+```
+r, e := dao.Insert(
+    TABLE_NAME,
+    []string{"name"},
+    []interface{}{"a"},
+    []interface{}{"b"},
+    []interface{}{"c"},
+)
+```
