@@ -149,3 +149,20 @@ this.Sqb.
 	Select(what, tableName).
 	WhereConditionAnd(NewColQueryItem("id", COND_EQUAL, id))
 ```
+
+常用where条件支持：
+
+```
+const (
+	COND_EQUAL         = "="
+	COND_NOT_EQUAL     = "!="
+	COND_LESS          = "<"
+	COND_LESS_EQUAL    = "<="
+	COND_GREATER       = ">"
+	COND_GREATER_EQUAL = ">="
+	COND_IN            = "in"
+	COND_NOT_IN        = "not in"
+	COND_LIKE          = "like"
+	COND_BETWEEN       = "between"
+)
+```
