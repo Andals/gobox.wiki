@@ -4,7 +4,9 @@
 
 # 用法
 
-## 内置支持：Black、Red、Green、Yellow、Blue、Maganta、Cyan、White，调用对应颜色名称的方法即可。
+## 内置颜色
+
+内置颜色支持：Black、Red、Green、Yellow、Blue、Maganta、Cyan、White，调用对应颜色名称的方法即可。
 
 示例：
 ```
