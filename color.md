@@ -30,3 +30,7 @@ func main() {
 ```
 func Color(color []byte, msg []byte) []byte
 ```
+
+# 参考
+
+[技巧：提示行魔术](https://www.ibm.com/developerworks/cn/linux/l-tip-prompt/tip01/)
