@@ -44,9 +44,39 @@ func (this *Dao) Rollback() error
 
 ### 常用读写方法
 
+示例table如下：
+
+```
+mysql> desc test_mysql;
++-----------+------------------+------+-----+-------------------+----------------+
+| Field     | Type             | Null | Key | Default           | Extra          |
++-----------+------------------+------+-----+-------------------+----------------+
+| id        | int(11) unsigned | NO   | PRI | NULL              | auto_increment |
+| add_time  | timestamp        | NO   |     | CURRENT_TIMESTAMP |                |
+| edit_time | timestamp        | NO   |     | CURRENT_TIMESTAMP |                |
+| name      | varchar(20)      | NO   | UNI |                   |                |
++-----------+------------------+------+-----+-------------------+----------------+
+```
+
 #### 插入
 
 ```
 func (this *Dao) Insert(tableName string, colNames []string, colsValues ...[]interface{}) (sql.Result, error)
 ```
 
+使用最常用的插入sql来解释：
+
+```
+intert into "tableName" (colNames ...) values (colsValues[0]), (colsValues[1]) ...
+```
+
+示例：
+```
+r, e := dao.Insert(
+    "test_mysql",
+    []string{"name"},
+    []interface{}{"a"},
+    []interface{}{"b"},
+    []interface{}{"c"},
+)
+```
