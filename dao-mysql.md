@@ -4,6 +4,16 @@
 
 driver部分使用了[go-sql-driver](https://github.com/go-sql-driver/mysql)
 
+# 重要数据结构
+
+```
+type ColQueryItem struct {
+	Name      string         //列名称
+	Condition string         //查询条件（=、>、< ...）
+	Values    []interface{}  //列值
+}
+```
+
 # 用法
 
 ## Dao
