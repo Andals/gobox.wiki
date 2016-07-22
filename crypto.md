@@ -4,6 +4,14 @@
 
 # 用法
 
+## import
+
+```
+import (
+    "andals/gobox/crypto"
+)
+```
+
 ## Md5
 
 ```
