@@ -6,6 +6,13 @@ driver部分使用了[go-sql-driver](https://github.com/go-sql-driver/mysql)
 
 # 重要数据结构
 
+## ColQueryItem
+
+这个结构体有两个用途：
+
+1. 查询时用于设置需要的列的查询条件
+2. 编辑时用于设置要更新的列的值
+
 ```
 type ColQueryItem struct {
 	Name      string         //列名称
