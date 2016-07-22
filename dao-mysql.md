@@ -154,15 +154,15 @@ this.Sqb.
 
 ```
 const (
-	COND_EQUAL         = "="
-	COND_NOT_EQUAL     = "!="
-	COND_LESS          = "<"
-	COND_LESS_EQUAL    = "<="
-	COND_GREATER       = ">"
-	COND_GREATER_EQUAL = ">="
-	COND_IN            = "in"
-	COND_NOT_IN        = "not in"
-	COND_LIKE          = "like"
-	COND_BETWEEN       = "between"
+	COND_EQUAL         = "="       //值放在ColQueryItem.Values[0]
+	COND_NOT_EQUAL     = "!="             .
+	COND_LESS          = "<"              .
+	COND_LESS_EQUAL    = "<="             .
+	COND_GREATER       = ">"              .
+	COND_GREATER_EQUAL = ">="             .
+	COND_IN            = "in"      //值放在ColQueryItem.Values[0]、[1] ...
+	COND_NOT_IN        = "not in"         .
+	COND_LIKE          = "like"    //值放在ColQueryItem.Values[0]，需要自己添加"%"
+	COND_BETWEEN       = "between" //ColQueryItem.Values[0]为min值，[1]为max值
 )
 ```
