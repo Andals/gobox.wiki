@@ -4,6 +4,8 @@ gobox是一个轻量的golang应用框架，里面包含了我们在项目实践
 
 # 目录
 
-[为终端输出增加颜色](https://github.com/Andals/gobox/wiki/color) 
+[为终端输出增加颜色](https://github.com/Andals/gobox/wiki/color)
 
 [加解密](https://github.com/Andals/gobox/wiki/crypto)
+
+[dao/mysql](https://github.com/Andals/gobox/wiki/dao-mysql)
