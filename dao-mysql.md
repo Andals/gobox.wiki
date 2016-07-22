@@ -2,6 +2,8 @@
 
 这个包封装了操作mysql最常用到的一些方法。
 
+driver部分使用了[go-sql-driver](https://github.com/go-sql-driver/mysql)
+
 # 用法
 
 ## Dao
@@ -48,13 +50,3 @@ func (this *Dao) Rollback() error
 func (this *Dao) Insert(tableName string, colNames []string, colsValues ...[]interface{}) (sql.Result, error)
 ```
 
-示例：
-```
-r, e := dao.Insert(
-    TABLE_NAME,
-    []string{"name"},
-    []interface{}{"a"},
-    []interface{}{"b"},
-    []interface{}{"c"},
-)
-```
