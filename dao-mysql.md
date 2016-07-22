@@ -97,3 +97,26 @@ func (this *Dao) UpdateById(tableName string, id interface{}, setItems ...*ColQu
 update tableName set setItems[0].Name = setItems[0].Values[0], setItems[1].Name = setItems[1].Values[0] ... where id = id
 ```
 
+#### 通过id查询一条数据
+
+```
+func (this *Dao) SelectById(what, tableName string, id interface{}) *sql.Row
+```
+
+参数说明使用查询sql：
+
+```
+select what from tableName where id = id
+```
+
+#### 通过多个id查询多条数据
+
+```
+func (this *Dao) SelectByIds(what, tableName string, ids []interface{}) (*sql.Rows, error)
+```
+
+参数说明使用查询sql：
+
+```
+select what from tableName where id in (ids[0], ids[1]...)
+```
