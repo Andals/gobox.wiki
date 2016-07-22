@@ -44,39 +44,39 @@ func (this *Dao) Rollback() error
 
 ### 常用读写方法
 
-示例table如下：
-
-```
-mysql> desc test_mysql;
-+-----------+------------------+------+-----+-------------------+----------------+
-| Field     | Type             | Null | Key | Default           | Extra          |
-+-----------+------------------+------+-----+-------------------+----------------+
-| id        | int(11) unsigned | NO   | PRI | NULL              | auto_increment |
-| add_time  | timestamp        | NO   |     | CURRENT_TIMESTAMP |                |
-| edit_time | timestamp        | NO   |     | CURRENT_TIMESTAMP |                |
-| name      | varchar(20)      | NO   | UNI |                   |                |
-+-----------+------------------+------+-----+-------------------+----------------+
-```
-
-#### 插入
+#### 插入多条数据
 
 ```
 func (this *Dao) Insert(tableName string, colNames []string, colsValues ...[]interface{}) (sql.Result, error)
 ```
 
-使用最常用的插入sql来解释：
+参数说明使用插入sql：
 
 ```
-intert into "tableName" (colNames ...) values (colsValues[0]), (colsValues[1]) ...
+intert into tableName (colNames ...) values (colsValues[0]), (colsValues[1]) ...
 ```
 
-示例：
+#### 通过id删除一条数据
+
 ```
-r, e := dao.Insert(
-    "test_mysql",
-    []string{"name"},
-    []interface{}{"a"},
-    []interface{}{"b"},
-    []interface{}{"c"},
-)
+func (this *Dao) DeleteById(tableName string, id interface{}) (sql.Result, error)
 ```
+
+参数说明使用删除sql：
+
+```
+delete from tableName where id = id
+```
+
+#### 通过id编辑一条数据
+
+```
+func (this *Dao) UpdateById(tableName string, id interface{}, setItems ...*ColQueryItem) (sql.Result, error)
+```
+
+参数说明使用编辑sql：
+
+```
+update tableName set setItems[0].Name = setItems[0].Values[0], setItems[1].Name = setItems[1].Values[0] ... where id = id
+```
+
