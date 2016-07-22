@@ -23,6 +23,14 @@ type ColQueryItem struct {
 
 # 用法
 
+## import
+
+```
+import (
+    "andals/gobox/dao/mysql"
+)
+```
+
 ## Dao
 
 这个对象用于直接操作mysql，里面有一些基础操作方法和常用方法的封装。
