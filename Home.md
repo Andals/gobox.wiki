@@ -9,3 +9,5 @@ gobox是一个轻量的golang应用框架，里面包含了我们在项目实践
 [加解密](https://github.com/Andals/gobox/wiki/crypto)
 
 [mysql操作](https://github.com/Andals/gobox/wiki/dao-mysql)
+
+[编解码](https://github.com/Andals/gobox/wiki/encoding)
